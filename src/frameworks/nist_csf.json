@@ -1,0 +1,143 @@
+{
+  "framework": "NIST Cybersecurity Framework",
+  "version": "2.0",
+  "description": "Mapping of automated cloud checks to NIST CSF functions, categories, and subcategories",
+  "functions": [
+    {
+      "function": "Identify (ID)",
+      "category": "ID.AM",
+      "subcategory": "ID.AM-2",
+      "description": "Software platforms and applications within the organization are inventoried.",
+      "related_checks": [
+        "check_config_enabled"
+      ]
+    },
+    {
+      "function": "Protect (PR)",
+      "category": "PR.AC",
+      "subcategory": "PR.AC-1",
+      "description": "Identities and credentials are issued, managed, verified, revoked, and audited for authorized devices, users, and processes.",
+      "related_checks": [
+        "check_iam_password_policy"
+      ]
+    },
+    {
+      "function": "Protect (PR)",
+      "category": "PR.AC",
+      "subcategory": "PR.AC-3",
+      "description": "Remote access is managed.",
+      "related_checks": [
+        "check_s3_public_access",
+        "check_rds_public_access"
+      ]
+    },
+    {
+      "function": "Protect (PR)",
+      "category": "PR.AC",
+      "subcategory": "PR.AC-5",
+      "description": "Network integrity is protected (e.g., network segregation, network segmentation).",
+      "related_checks": [
+        "check_security_groups"
+      ]
+    },
+    {
+      "function": "Protect (PR)",
+      "category": "PR.AC",
+      "subcategory": "PR.AC-6",
+      "description": "Identities are proofed and bound to credentials and asserted in interactions.",
+      "related_checks": [
+        "check_iam_root_access_keys"
+      ]
+    },
+    {
+      "function": "Protect (PR)",
+      "category": "PR.AC",
+      "subcategory": "PR.AC-7",
+      "description": "Users, devices, and other assets are authenticated commensurate with the risk of the transaction.",
+      "related_checks": [
+        "check_iam_mfa"
+      ]
+    },
+    {
+      "function": "Protect (PR)",
+      "category": "PR.DS",
+      "subcategory": "PR.DS-1",
+      "description": "Data-at-rest is protected.",
+      "related_checks": [
+        "check_s3_encryption",
+        "check_cloudtrail_encryption",
+        "check_rds_encryption",
+        "check_ebs_encryption",
+        "check_kms_key_rotation"
+      ]
+    },
+    {
+      "function": "Protect (PR)",
+      "category": "PR.DS",
+      "subcategory": "PR.DS-2",
+      "description": "Data-in-transit is protected.",
+      "related_checks": []
+    },
+    {
+      "function": "Protect (PR)",
+      "category": "PR.PT",
+      "subcategory": "PR.PT-1",
+      "description": "Audit/log records are determined, documented, implemented, and reviewed in accordance with policy.",
+      "related_checks": [
+        "check_cloudtrail_enabled"
+      ]
+    },
+    {
+      "function": "Detect (DE)",
+      "category": "DE.CM",
+      "subcategory": "DE.CM-1",
+      "description": "The network is monitored to detect potential cybersecurity events.",
+      "related_checks": [
+        "check_vpc_flow_logs"
+      ]
+    },
+    {
+      "function": "Detect (DE)",
+      "category": "DE.CM",
+      "subcategory": "DE.CM-3",
+      "description": "Personnel activity is monitored to detect potential cybersecurity events.",
+      "related_checks": [
+        "check_cloudtrail_enabled"
+      ]
+    },
+    {
+      "function": "Detect (DE)",
+      "category": "DE.CM",
+      "subcategory": "DE.CM-7",
+      "description": "Monitoring for unauthorized personnel, connections, devices, and software is performed.",
+      "related_checks": [
+        "check_config_enabled"
+      ]
+    },
+    {
+      "function": "Detect (DE)",
+      "category": "DE.CM",
+      "subcategory": "DE.CM-8",
+      "description": "Vulnerability scans are performed.",
+      "related_checks": [
+        "check_guardduty_enabled"
+      ]
+    },
+    {
+      "function": "Respond (RS)",
+      "category": "RS.AN",
+      "subcategory": "RS.AN-1",
+      "description": "Notifications from detection systems are investigated.",
+      "related_checks": [
+        "check_guardduty_enabled"
+      ]
+    },
+    {
+      "function": "Recover (RC)",
+      "category": "RC.RP",
+      "subcategory": "RC.RP-1",
+      "description": "Recovery plan is executed during or after a cybersecurity incident.",
+      "related_checks": []
+    }
+  ]
+}

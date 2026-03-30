@@ -1,0 +1,135 @@
+{
+  "framework": "ISO/IEC 27001:2022",
+  "version": "2022",
+  "description": "Information security management systems — Annex A control mapping for automated cloud checks",
+  "controls": [
+    {
+      "control_id": "A.5.1",
+      "control_name": "Policies for information security",
+      "description": "A set of policies for information security shall be defined, approved by management, published and communicated to relevant personnel and interested parties.",
+      "category": "Organizational Controls",
+      "related_checks": []
+    },
+    {
+      "control_id": "A.8.2",
+      "control_name": "Privileged access rights",
+      "description": "The allocation and use of privileged access rights shall be restricted and managed.",
+      "category": "Technological Controls",
+      "related_checks": [
+        "check_iam_root_access_keys"
+      ]
+    },
+    {
+      "control_id": "A.8.3",
+      "control_name": "Information access restriction",
+      "description": "Access to information and other associated assets shall be restricted in accordance with the established topic-specific policy on access control.",
+      "category": "Technological Controls",
+      "related_checks": [
+        "check_s3_public_access",
+        "check_rds_public_access"
+      ]
+    },
+    {
+      "control_id": "A.8.5",
+      "control_name": "Secure authentication",
+      "description": "Secure authentication technologies and procedures shall be established and implemented based on information access restrictions and the topic-specific policy on access control.",
+      "category": "Technological Controls",
+      "related_checks": [
+        "check_iam_mfa",
+        "check_iam_password_policy"
+      ]
+    },
+    {
+      "control_id": "A.8.9",
+      "control_name": "Configuration management",
+      "description": "Configurations, including security configurations, of hardware, software, services and networks shall be established, documented, implemented, monitored and reviewed.",
+      "category": "Technological Controls",
+      "related_checks": [
+        "check_config_enabled"
+      ]
+    },
+    {
+      "control_id": "A.8.15",
+      "control_name": "Logging",
+      "description": "Logs that record activities, exceptions, faults and other relevant events shall be produced, stored, protected and analysed.",
+      "category": "Technological Controls",
+      "related_checks": [
+        "check_cloudtrail_enabled"
+      ]
+    },
+    {
+      "control_id": "A.8.16",
+      "control_name": "Monitoring activities",
+      "description": "Networks, systems and applications shall be monitored for anomalous behaviour and appropriate actions taken to evaluate potential information security incidents.",
+      "category": "Technological Controls",
+      "related_checks": [
+        "check_vpc_flow_logs",
+        "check_guardduty_enabled"
+      ]
+    },
+    {
+      "control_id": "A.8.20",
+      "control_name": "Networks security",
+      "description": "Networks and network devices shall be secured, managed and controlled to protect information in systems and applications.",
+      "category": "Technological Controls",
+      "related_checks": [
+        "check_security_groups",
+        "check_rds_public_access"
+      ]
+    },
+    {
+      "control_id": "A.8.24",
+      "control_name": "Use of cryptography",
+      "description": "Rules for the effective use of cryptography, including cryptographic key management, shall be defined and implemented.",
+      "category": "Technological Controls",
+      "related_checks": [
+        "check_s3_encryption",
+        "check_cloudtrail_encryption",
+        "check_rds_encryption",
+        "check_ebs_encryption",
+        "check_kms_key_rotation"
+      ]
+    },
+    {
+      "control_id": "A.5.23",
+      "control_name": "Information security for use of cloud services",
+      "description": "Processes for acquisition, use, management and exit from cloud services shall be established in accordance with the organization's information security requirements.",
+      "category": "Organizational Controls",
+      "related_checks": [
+        "check_config_enabled",
+        "check_guardduty_enabled",
+        "check_cloudtrail_enabled"
+      ]
+    },
+    {
+      "control_id": "A.8.25",
+      "control_name": "Secure development life cycle",
+      "description": "Rules for the secure development of software and systems shall be established and applied.",
+      "category": "Technological Controls",
+      "related_checks": []
+    },
+    {
+      "control_id": "A.5.29",
+      "control_name": "Information security during disruption",
+      "description": "The organization shall plan how to maintain information security at an appropriate level during disruption.",
+      "category": "Organizational Controls",
+      "related_checks": []
+    },
+    {
+      "control_id": "A.8.10",
+      "control_name": "Information deletion",
+      "description": "Information stored in information systems, devices or in any other storage media shall be deleted when no longer required.",
+      "category": "Technological Controls",
+      "related_checks": []
+    },
+    {
+      "control_id": "A.8.12",
+      "control_name": "Data leakage prevention",
+      "description": "Data leakage prevention measures shall be applied to systems, networks and any other devices that process, store or transmit sensitive information.",
+      "category": "Technological Controls",
+      "related_checks": [
+        "check_s3_public_access"
+      ]
+    }
+  ]
+}
